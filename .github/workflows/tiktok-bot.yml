@@ -1,0 +1,31 @@
+name: TikTok Bot Auto-Post
+
+on:
+  schedule:
+    - cron: '0 */24 * * *'  # Runs every 24 hours
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TIKTOK_USERNAME: main_buzzz
+          TIKTOK_PASSWORD: ${{ secrets.TIKTOK_PASSWORD }}
+          TIKTOK_SESSION_TOKEN: ${{ secrets.TIKTOK_SESSION_TOKEN }}
+        run: python main.py
